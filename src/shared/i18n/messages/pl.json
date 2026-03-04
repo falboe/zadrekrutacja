@@ -1,0 +1,53 @@
+{
+  "nav": {
+    "platform": "",
+    "integrations": "",
+    "resources": "",
+    "bookCall": "",
+    "login": "",
+    "back": ""
+  },
+  "news": {
+    "title": "",
+    "subtitle": "",
+    "readArticle": "",
+    "allCategories": "",
+    "loadingMore": "",
+    "minRead": ""
+  },
+  "article": {
+    "backToNews": ""
+  },
+  "faq": {
+    "title": "",
+    "subtitle": ""
+  },
+  "integrations": {
+    "title": "",
+    "subtitle": "",
+    "searchPlaceholder": "",
+    "allCategories": "",
+    "loadingMore": "",
+    "noResults": ""
+  },
+  "footer": {
+    "contact": "",
+    "email": "",
+    "address": "",
+    "getStarted": "",
+    "register": "",
+    "policies": "",
+    "privacyPolicy": "",
+    "termsOfService": "",
+    "cookiePolicy": "",
+    "copyright": ""
+  },
+  "consultation": {
+    "error": {
+      "nameTooShort": "",
+      "invalidEmail": "",
+      "companyRequired": "",
+      "acceptPolicy": ""
+    }
+  }
+}

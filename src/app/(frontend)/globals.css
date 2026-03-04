@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@source "../../shared/**/*.{ts,tsx}";
+@source "../../entities/**/*.{ts,tsx}";
+@source "../../features/**/*.{ts,tsx}";
+@source "../../widgets/**/*.{ts,tsx}";

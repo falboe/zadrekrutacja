@@ -1,0 +1,48 @@
+services:
+  payload:
+    container_name: rekrutacja-next
+    image: node:25-alpine
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/home/node/app
+      - node_modules:/home/node/app/node_modules
+    working_dir: /home/node/app/
+    command: sh -c "npm install -g pnpm && pnpm install && pnpm dev"
+    depends_on:
+      - psql
+    env_file:
+      - .env.local
+    networks:
+      - rekrutacja-network
+
+  psql:
+    image: postgres:18.3-alpine
+    container_name: rekrutacja-psql
+    restart: unless-stopped
+    env_file:
+      - .env.local
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USERNAME}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_DATABASE}
+    volumes:
+      - psql_volume:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$DB_USERNAME -d $$DB_DATABASE"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - rekrutacja-network
+
+volumes:
+  data:
+  psql_volume:
+  node_modules:
+
+networks:
+  rekrutacja-network:
+    driver: bridge
