@@ -13,7 +13,7 @@ export const Consultation: CollectionConfig = {
     defaultColumns: ["fullName", "companyName", "createdAt"],
   },
   access: {
-    create: () => true,
+    create: ({ req: { user } }) => Boolean(user),
     read: ({ req: { user } }) => Boolean(user),
     update: ({ req: { user } }) => Boolean(user),
     delete: ({ req: { user } }) => Boolean(user),
